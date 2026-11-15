@@ -60,7 +60,7 @@ class IGA:
         version = parser.readUint32()  # +0x04
 
         if version not in [0x08]:
-            raise NotImplementedError("IGA version maybe unsupported")
+            raise NotImplementedError(f"IGA version {version} maybe unsupported")
 
         _tocSize = parser.readUint32()  # 0x34 + tocSize = end of toc
 
@@ -169,6 +169,18 @@ class IGA:
 
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_bytes(self.readFile(i))
+
+    def getIndexFromName(self, name: str) -> int | None:
+        for i, n in enumerate(self.names):
+            if n == name:
+                return i
+        return None
+ 
+    def fileByName(self, name: str) -> bytes:
+        idx = self.getIndexFromName(name)
+        if idx is None:
+            raise ValueError(f"Archive does not contain a file named {name}") 
+        return self.readFile(idx)
 
 
 def read_iga(filename: Path | str) -> IGA:
