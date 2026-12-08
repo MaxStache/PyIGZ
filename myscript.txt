@@ -61,7 +61,7 @@
               --> <ValueStack[tfbScriptObject] count=1 @0x24888>
               --> <ValueRHSVariant @0x240f4>
         <OpFindVariable @0x86e60>
-            <OpSetValue @0x86ebc
+            <OpSetValue @0x86ebc>
                   --> <ValueStack[tfbScriptObject] count=1 @0x86ee0>
                   --> <ValueRHSVariant @0x23eb4>
             <OpFlowBuiltInBehavior @0x238a4>

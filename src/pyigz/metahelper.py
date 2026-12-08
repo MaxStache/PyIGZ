@@ -25,6 +25,8 @@ METAOBJECT_FIELD_ATTRIBUTES = [
     # "reconstruct",
     "refCounted",
     "metaobject",
+    "typeSize",  # per-field size, e.g. for igStructMetaField (metafields.xml says 1)
+    "num",  # element count of ig*ArrayMetaField
 ]
 
 OBJECTLIST_DATA_FIELD = "_data"

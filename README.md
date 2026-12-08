@@ -1,0 +1,1 @@
+<p align="center"><img src="assets/banner.png" alt="PyIGZ" width="100%"></p>

@@ -1,0 +1,19 @@
+EXPECTED_MAGIC = 0x49475A01
+
+IGZ_HEADER_SIZE = 0x800
+IGZ_POOL_NAMES = 0x56C
+IGZ_EMPTY = 0xFFFFFFFF  # size of empty pool
+
+IGZ_PLATFORMS = {
+    1: "IG_CORE_PLATFORM_WIN32",
+    2: "IG_CORE_PLATFORM_WII",
+    3: "IG_CORE_PLATFORM_CTR",
+    4: "IG_CORE_PLATFORM_ASPEN",
+    5: "IG_CORE_PLATFORM_XENON",
+    6: "IG_CORE_PLATFORM_PS3",
+    7: "IG_CORE_PLATFORM_OSX",
+}
+
+
+# memory flags (32-bit): [31] optimal cpu r/w, [30:27] alignment, [26:0] size
+MEMORY_SIZE_MASK = 0x07FFFFFF

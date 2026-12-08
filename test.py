@@ -1,11 +1,34 @@
-from typing import cast
-
 from pyigz import read_iga, IGZ
 from pyigz.igz import IGZMemory, IGZObject
+import filecmp
+from pathlib import Path
+
 
 title_archive = read_iga("Title.bld")
 
 title_level_igz = IGZ.load(title_archive.fileByName("level.bld"))
+title_level_igz.saveToFile("myIGZ.bld")
+
+
+Path("original.bld").write_bytes(title_archive.fileByName("level.bld"))
+cm = filecmp.cmp(
+    "original.bld",
+    "myIGZ.bld"
+)
+print(cm)
+
+orig = Path("original.bld").read_bytes()
+mine = Path("myIGZ.bld").read_bytes()
+common_len = min(len(orig), len(mine))
+same = sum(a == b for a, b in zip(orig, mine))
+match_pct = same / max(len(orig), len(mine), 1) * 100
+
+prefix_len = next((i for i in range(common_len) if orig[i] != mine[i]), common_len)
+
+print(f"sizes: original={len(orig)} mine={len(mine)}")
+print(f"match: {same}/{max(len(orig), len(mine))} bytes ({match_pct:.2f}%)")
+print(f"matching prefix: {prefix_len} bytes (first diff at 0x{prefix_len:X})")
+
 
 assert title_level_igz.root != None
 

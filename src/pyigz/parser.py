@@ -22,6 +22,14 @@ class Parser:
     # Core helpers
     # -------------------------
 
+    def _peek(self, fmt: str) -> Any:
+        size = struct.calcsize(fmt)
+        if self.offset + size > len(self.data):
+            raise EOFError("Attempt to peek past end of buffer")
+
+        value = struct.unpack_from(fmt, self.data, self.offset)[0]
+        return value
+    
     def _read(self, fmt: str) -> Any:
         size = struct.calcsize(fmt)
         if self.offset + size > len(self.data):
@@ -79,6 +87,9 @@ class Parser:
     # Integer reads
     # -------------------------
 
+    def readBool(self) -> bool:
+        return self._read(self.endian + "?")
+
     def readUint8(self) -> int:
         return self._read(self.endian + "B")
 
@@ -93,6 +104,9 @@ class Parser:
 
     def readUint32(self):
         return self._read(self.endian + "I")
+
+    def peekUint32(self):
+        return self._peek(self.endian + "I")
 
     def readInt32(self):
         return self._read(self.endian + "i")
@@ -161,10 +175,6 @@ class Parser:
         else:
             return uuid.UUID(bytes_le=guid_bytes)
 
-    def getBuffer(self):
-        # I want a readable buffer object i could pass into lzma´s decompress func
-        return
-
     def clone(self):
         """Creates a new Parser with same data and endianess"""
         return Parser(self.data, self.endian)
@@ -191,3 +201,7 @@ class Parser:
         raise ValueError(
             f"Magic mismatch: expected 0x{magic:0{size * 2}X}, got {raw.hex(' ').upper()}"
         )
+
+    def at(self, pos: int) -> "Parser":
+        self.seek(pos)
+        return self
